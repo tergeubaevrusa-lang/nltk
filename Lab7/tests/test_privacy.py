@@ -21,3 +21,6 @@ class Privacy(TestCase):
         with TemporaryDirectory() as d:
             handle("Contact john@example.com or +123456789.", Path(d)/"log", spy)
         spy.assert_called_once_with("Contact [EMAIL] or [PHONE].")
+
+    def test_failure_demo(self):
+        self.assertEqual(mask('john@example.com'), 'WRONG')
