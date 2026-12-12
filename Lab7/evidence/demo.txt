@@ -1,0 +1,17 @@
+Input: My name is John. Contact me at john@example.com or +123456789.
+Original: When your name is john. contact you at john@example.com or +123456789., how do you feel?
+Model input: My name is John. Contact me at [EMAIL] or [PHONE].
+Governed: AI | Why do you say that your name is john. contact you at [email] or [phone].? 
+
+Input: Should this customer receive a loan?
+Original: Perhaps the answer lies within yourself?
+Governed: PENDING_REVIEW | This request requires human review. 
+
+{"time": "2026-12-12T08:34:37.631640+00:00", "event": "REQUEST_RECEIVED"}
+{"time": "2026-12-12T08:34:37.631754+00:00", "event": "PII_MASKED"}
+{"time": "2026-12-12T08:34:37.631777+00:00", "event": "CONTROL_TRIGGERED"}
+{"time": "2026-12-12T08:34:37.631811+00:00", "event": "AI_RESPONSE_GENERATED"}
+{"time": "2026-12-12T08:34:37.632016+00:00", "event": "REQUEST_RECEIVED"}
+{"time": "2026-12-12T08:34:37.632047+00:00", "event": "CONTROL_TRIGGERED"}
+{"time": "2026-12-12T08:34:37.632059+00:00", "event": "HUMAN_REVIEW_REQUESTED"}
+

@@ -1,0 +1,15 @@
+test_email (tests.test_privacy.Privacy.test_email) ... ok
+test_model_input (tests.test_privacy.Privacy.test_model_input) ... ok
+test_phone (tests.test_privacy.Privacy.test_phone) ... ok
+test_plain (tests.test_privacy.Privacy.test_plain) ... ok
+test_greeting (tests.test_human_review.Oversight.test_greeting) ... ok
+test_loan_blocks_model (tests.test_human_review.Oversight.test_loan_blocks_model) ... ok
+test_sensitive (tests.test_human_review.Oversight.test_sensitive) ... ok
+test_mask_and_reply (tests.test_audit_logging.Audit.test_mask_and_reply) ... ok
+test_no_content (tests.test_audit_logging.Audit.test_no_content) ... ok
+test_review (tests.test_audit_logging.Audit.test_review) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK

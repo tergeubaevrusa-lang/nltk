@@ -1,0 +1,7 @@
+Risk ID,Risk Description,Likelihood,Impact,Risk Level,Mitigation Strategy,Responsible Owner
+R01,Contact details echoed in replies,High,High,High,Mask emails and phone numbers before response generation,Developer
+R02,Automated lending decision,Medium,High,High,Route loan and credit keywords to simulated review,Support lead
+R03,Incorrect advice from generic rules,High,Medium,High,Label AI output and restrict use to demonstrations,Product owner
+R04,Sensitive data in audit logs,Medium,High,High,Record event types and UTC timestamps only,Security engineer
+R05,Unrecognized decision wording,Medium,High,High,Expand keyword tests and manually review missed cases,QA lead
+R06,Missing policy after code changes,Low,Medium,Low,Check required files on pushes and pull requests,Repository maintainer

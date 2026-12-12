@@ -1,0 +1,60 @@
+test_mask_and_reply (test_audit_logging.Audit.test_mask_and_reply) ... FAIL
+test_no_content (test_audit_logging.Audit.test_no_content) ... ok
+test_review (test_audit_logging.Audit.test_review) ... ok
+test_greeting (test_human_review.Oversight.test_greeting) ... ok
+test_loan_blocks_model (test_human_review.Oversight.test_loan_blocks_model) ... ok
+test_sensitive (test_human_review.Oversight.test_sensitive) ... ok
+test_email (test_privacy.Privacy.test_email) ... FAIL
+test_model_input (test_privacy.Privacy.test_model_input) ... FAIL
+test_phone (test_privacy.Privacy.test_phone) ... ok
+test_plain (test_privacy.Privacy.test_plain) ... ok
+
+======================================================================
+FAIL: test_mask_and_reply (test_audit_logging.Audit.test_mask_and_reply)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3c375273f0d5/negative/tests/test_audit_logging.py", line 22, in test_mask_and_reply
+    self.assertEqual(self.events(), ["REQUEST_RECEIVED","PII_MASKED",
+AssertionError: Lists differ: ['REQUEST_RECEIVED', 'AI_RESPONSE_GENERATED'] != ['REQUEST_RECEIVED', 'PII_MASKED', 'CONTROL_TRIGGERED', 'AI_RESPONSE_GENERATED']
+
+First differing element 1:
+'AI_RESPONSE_GENERATED'
+'PII_MASKED'
+
+Second list contains 2 additional elements.
+First extra element 2:
+'CONTROL_TRIGGERED'
+
+- ['REQUEST_RECEIVED', 'AI_RESPONSE_GENERATED']
++ ['REQUEST_RECEIVED', 'PII_MASKED', 'CONTROL_TRIGGERED', 'AI_RESPONSE_GENERATED']
+
+======================================================================
+FAIL: test_email (test_privacy.Privacy.test_email)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3c375273f0d5/negative/tests/test_privacy.py", line 10, in test_email
+    self.assertEqual(mask("john@example.com"), "[EMAIL]")
+AssertionError: 'john@example.com' != '[EMAIL]'
+- john@example.com
++ [EMAIL]
+
+
+======================================================================
+FAIL: test_model_input (test_privacy.Privacy.test_model_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3c375273f0d5/negative/tests/test_privacy.py", line 23, in test_model_input
+    spy.assert_called_once_with("Contact [EMAIL] or [PHONE].")
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 961, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 949, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: mock('Contact [EMAIL] or [PHONE].')
+  Actual: mock('Contact john@example.com or [PHONE].')
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.003s
+
+FAILED (failures=3)
